@@ -13,17 +13,15 @@ const generateToken = (id) => {
 // @access  Public
 const register = async (req, res, next) => {
   try {
-    const { name, email, password, role } = req.body;
+    const { name, email, password } = req.body;
 
     const userExists = await User.findOne({ email });
     if (userExists) {
       return res.status(400).json({ message: 'Email already registered' });
     }
 
-    // Only admin can create admin/teacher accounts
-    const allowedRole = role && ['teacher', 'student'].includes(role) ? role : 'student';
-
-    const user = await User.create({ name, email, password, role: allowedRole });
+    // Public registration has no path to a staff account.
+    const user = await User.create({ name, email, password, role: 'student' });
 
     res.status(201).json({
       _id: user._id,

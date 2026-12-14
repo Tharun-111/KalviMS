@@ -20,8 +20,8 @@ export const AuthProvider = ({ children }) => {
     return data;
   };
 
-  const register = async (name, email, password, role) => {
-    const { data } = await authAPI.register({ name, email, password, role });
+  const register = async (name, email, password) => {
+    const { data } = await authAPI.register({ name, email, password });
     localStorage.setItem('kalvims_user', JSON.stringify(data));
     setUser(data);
     return data;

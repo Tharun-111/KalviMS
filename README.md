@@ -237,6 +237,14 @@ Frontend runs at: `http://localhost:5173`
 
 ---
 
+## Release safeguards
+
+- Public signup creates student accounts only. Administrators provision teacher or admin accounts.
+- Use a fresh database and newly generated signing secret. Do not reuse any value previously committed to the repository; have the credential owner rotate any reused Cloudinary credentials or JWT signing key.
+- Start-up waits for MongoDB; `GET /health` returns 503 if the connection is unavailable.
+- The included seed script deletes and replaces certain data. Use it only on an isolated disposable local database, never on a shared or production database. Never carry sample login credentials to an internet-facing deployment.
+- The backend alone is not a deployed frontend. Use a dedicated test frontend origin and configure it in `CLIENT_URL`; configure Cloudinary separately to test uploads.
+
 ## ☁️ Deployment
 
 ### MongoDB Atlas

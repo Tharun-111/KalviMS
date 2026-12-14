@@ -8,14 +8,14 @@ import Spinner from '../components/Spinner';
 export default function Register() {
   const { register } = useAuth();
   const navigate = useNavigate();
-  const [form, setForm] = useState({ name: '', email: '', password: '', role: 'student' });
+  const [form, setForm] = useState({ name: '', email: '', password: '' });
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
     try {
-      const user = await register(form.name, form.email, form.password, form.role);
+      const user = await register(form.name, form.email, form.password);
       toast.success('Account created!');
       navigate(`/${user.role}/dashboard`);
     } catch (err) {
@@ -40,7 +40,7 @@ export default function Register() {
 
         <div className="card">
           <h2 className="font-display font-semibold text-xl text-white mb-1">Create account</h2>
-          <p className="text-gray-400 text-sm mb-6">Join as a student or teacher</p>
+          <p className="text-gray-400 text-sm mb-6">Student registration. Staff accounts are provisioned by an administrator.</p>
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
@@ -69,15 +69,6 @@ export default function Register() {
                   value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })}
                   minLength={6} required />
               </div>
-            </div>
-
-            <div>
-              <label className="label">Role</label>
-              <select className="input" value={form.role}
-                onChange={(e) => setForm({ ...form, role: e.target.value })}>
-                <option value="student">Student</option>
-                <option value="teacher">Teacher</option>
-              </select>
             </div>
 
             <button type="submit" className="btn-primary w-full justify-center mt-2" disabled={loading}>
